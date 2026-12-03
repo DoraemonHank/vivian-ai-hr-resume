@@ -170,6 +170,8 @@ h2.in .sq path{stroke-dashoffset:0}
 .stop time{font-family:var(--serif);font-style:italic;color:var(--rose);font-size:1rem}
 .stop h3{font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.4;margin:2px 0 0}
 .stop .meta{color:var(--soft);font-size:.9rem;margin:0 0 10px}
+.stop .sum{max-width:44em;margin:0 0 14px}
+.stop .key{display:inline-block;margin:0 0 8px;font-size:.85rem;font-weight:700;color:#fff;background:var(--rose);border-radius:999px;padding:1px 14px}
 .stop ul{margin:0;padding-left:1.2em;max-width:44em}
 .stop li{margin:.25em 0}
 .stop li::marker{color:var(--saffron)}
@@ -483,7 +485,7 @@ function split(node,st){[...node.childNodes].forEach(c=>{if(c.nodeType===3){cons
   const line=$('#line');
   D.jobs.forEach((j,n)=>{const d=document.createElement('article');d.className='stop rv';
     let more='';if(j.areas.length){more=`<details${n===0?' open':''}><summary>工作內容配比</summary><div class="mix" role="group" aria-label="工作內容配比">${j.areas.map((a,k)=>`<button type="button" style="flex:${a.pct}" aria-pressed="${k===0}" aria-label="${a.name} ${a.pct}%" title="${a.name}">${a.pct}%</button>`).join('')}</div><div class="mixbox"></div></details>`}
-    d.innerHTML=`<time>${j.period}</time><h3>${j.title}・${j.company}</h3><p class="meta">${j.meta}</p><ul>${j.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>${more}`;
+    d.innerHTML=`<time>${j.period}</time><h3>${j.title}・${j.company}</h3><p class="meta">${j.meta}</p>${j.summary?`<p class="sum">${j.summary}</p><h4 class="key">關鍵成果</h4>`:''}<ul>${j.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>${more}`;
     if(j.areas.length){const bx=d.querySelector('.mixbox'),bs=[...d.querySelectorAll('.mix button')];
       const show=k=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const a=j.areas[k];bx.innerHTML=`<h4>${a.name}</h4><ul>${a.items.map(t=>`<li>${t}</li>`).join('')}</ul>`};
       bs.forEach((b,k)=>b.onclick=()=>show(k));show(0)}
@@ -580,7 +582,7 @@ $('#kit').innerHTML=[...D.toolkit,...D.toolkit].map(t=>`<span>${t}</span>`).join
 if(reduce)document.querySelectorAll('.orb').forEach(o=>o.remove());
 $('#mail').textContent=D.email;$('#mailto').href='mailto:'+D.email;
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(D.email);b.textContent='已複製 Email'}catch{b.textContent='請手動複製上方 Email'}setTimeout(()=>b.textContent='複製 Email',2200)};
-$('#school').innerHTML=`<b>${D.edu.school}</b>${D.edu.dept}<br><span>${D.edu.period}　${D.edu.note}</span><p class="want">希望職稱：${D.roles.join('、')}</p>`;
+$('#school').innerHTML=`<b>${D.edu.school}</b>${D.edu.dept}<br><span>${D.edu.period}　${D.edu.note}</span><b style="margin-top:14px">${D.edu2.school}</b>${D.edu2.dept}<br><span>${D.edu2.period}　${D.edu2.note}</span><p class="want">希望職稱：${D.roles.join('、')}</p>`;
 </script>
 </body>
 </html>
